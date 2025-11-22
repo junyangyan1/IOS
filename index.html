@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="meta.title">帮助与计算器 | Wealthcalc</title>
+    <meta name="description" content="支付相关问题与常用金融计算器（复利、房贷、定投反推）。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="logo" data-i18n="header.logo">Wealthcalc 帮助中心</h1>
+        <nav aria-label="主导航" class="nav">
+          <a href="#pay" class="nav-link" data-i18n="nav.pay">支付问题</a>
+          <a href="#calc" class="nav-link" data-i18n="nav.calc">计算器</a>
+        </nav>
+        <div class="lang-switch">
+          <label for="lang-switch" data-i18n="lang.label">语言</label>
+          <select id="lang-switch">
+            <option value="zh" selected>中文</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h2 data-i18n="hero.title">常见问题与金融计算工具</h2>
+          <p class="subtitle" data-i18n="hero.subtitle">涵盖支付失败排查、退款指引，以及复利、房贷与定投反推计算器。</p>
+        </div>
+      </section>
+
+      <section id="pay" class="section">
+        <div class="container">
+          <h3 data-i18n="pay.title">一、支付相关问题</h3>
+
+          <details class="card" open>
+            <summary data-i18n="pay.failure.title">1. 支付失败怎么办</summary>
+            <div class="card-body">
+              <p data-i18n="pay.failure.intro">当遇到支付失败的情况，可以按照以下步骤排查和解决：</p>
+              <ul>
+                <li data-i18n="pay.failure.item1"><strong>检查支付信息：</strong>确认支付账户余额是否充足，银行卡是否过期、被冻结，输入的卡号、密码、验证码等信息是否正确。</li>
+                <li data-i18n="pay.failure.item2"><strong>网络问题排查：</strong>查看网络连接是否稳定，可尝试切换网络（如从 Wi‑Fi 切换到移动数据）后重新支付。</li>
+                <li data-i18n="pay.failure.item3"><strong>支付平台问题：</strong>可能是支付平台系统故障，可稍后再试，或更换其他支付方式（如从微信支付换成支付宝支付）。</li>
+                <li data-i18n="pay.failure.item4"><strong>联系客服：</strong>如果以上方法都无法解决，及时联系商家客服或支付平台客服，提供支付时间、金额、订单号等信息，让其协助处理。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary data-i18n="pay.refund.title">2. 如何申请退款</summary>
+            <div class="card-body">
+              <p data-i18n="pay.refund.body">请从苹果应用商店的官方渠道退款。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="calc" class="section">
+        <div class="container">
+          <h3 data-i18n="calc.title">二、计算器使用问题</h3>
+
+          <div class="grid">
+            <!-- 复利计算器 -->
+            <article class="card">
+              <h4 data-i18n="compound.title">1. 复利计算器</h4>
+              <p class="muted" data-i18n="compound.muted">用于计算本金在一定利率下，经过若干周期复利后的本息和。</p>
+              <form id="compound-form" class="form">
+                <div class="field">
+                  <label for="principal" data-i18n="compound.fields.principal">本金（元）</label>
+                  <input id="principal" type="number" min="0" step="0.01" placeholder="例如 10000" required />
+                </div>
+                <div class="field">
+                  <label for="rate" data-i18n="compound.fields.rate">年利率（%）</label>
+                  <input id="rate" type="number" min="0" step="0.0001" placeholder="例如 5" required />
+                </div>
+                <div class="field">
+                  <label for="frequency" data-i18n="compound.fields.frequency">每年复利次数</label>
+                  <select id="frequency" required>
+                    <option value="1" data-i18n="compound.freq.1">每年 1 次</option>
+                    <option value="2" data-i18n="compound.freq.2">每年 2 次（半年复利）</option>
+                    <option value="4" data-i18n="compound.freq.4">每年 4 次（季度复利）</option>
+                    <option value="12" data-i18n="compound.freq.12" selected>每年 12 次（每月复利）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="years" data-i18n="compound.fields.years">投资年限（年）</label>
+                  <input id="years" type="number" min="0" step="0.1" placeholder="例如 3" required />
+                </div>
+                <button type="submit" class="btn" data-i18n="btn.calculate">计算</button>
+              </form>
+              <div id="compound-result" class="result" aria-live="polite"></div>
+              <p class="hint" data-i18n="compound.hint">公式：本息和 = 本金 × (1 + 年利率/复利次数)<sup>复利次数×年限</sup></p>
+            </article>
+
+            <!-- 房贷利率计算器 -->
+            <article class="card">
+              <h4 data-i18n="mortgage.title">2. 房贷利率计算器</h4>
+              <p class="muted" data-i18n="mortgage.muted">用于计算房贷月供金额、总利息等。</p>
+              <form id="mortgage-form" class="form">
+                <div class="field">
+                  <label for="loanType" data-i18n="mortgage.fields.loanType">贷款类型</label>
+                  <select id="loanType">
+                    <option value="commercial" data-i18n="mortgage.loanType.commercial">商业贷款</option>
+                    <option value="fund" data-i18n="mortgage.loanType.fund">公积金贷款</option>
+                    <option value="mix" data-i18n="mortgage.loanType.mix">组合贷款</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="loanAmount" data-i18n="mortgage.fields.loanAmount">贷款金额（元）</label>
+                  <input id="loanAmount" type="number" min="0" step="0.01" placeholder="例如 1000000" required />
+                </div>
+                <div class="field">
+                  <label for="loanYears" data-i18n="mortgage.fields.loanYears">贷款期限（年）</label>
+                  <input id="loanYears" type="number" min="1" step="1" placeholder="例如 20" required />
+                </div>
+                <div class="field">
+                  <label for="loanRate" data-i18n="mortgage.fields.loanRate">年利率（%）</label>
+                  <input id="loanRate" type="number" min="0" step="0.0001" placeholder="例如 4.9" required />
+                </div>
+                <div class="field">
+                  <label for="repayMethod" data-i18n="mortgage.fields.repayMethod">还款方式</label>
+                  <select id="repayMethod">
+                    <option value="equal_payment" data-i18n="mortgage.repay.equal_payment" selected>等额本息</option>
+                    <option value="equal_principal" data-i18n="mortgage.repay.equal_principal">等额本金</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn" data-i18n="btn.calculate">计算</button>
+              </form>
+              <div id="mortgage-result" class="result" aria-live="polite"></div>
+              <p class="hint" data-i18n="mortgage.hint">等额本息：每月还款相同；等额本金：每月本金相同、利息递减。</p>
+            </article>
+
+            <!-- 反推计算器（定投期末总额） -->
+            <article class="card">
+              <h4 data-i18n="reverse.title">3. 反推计算器（定投期末总额）</h4>
+              <p class="muted" data-i18n="reverse.muted">根据每月定投金额、期限与利率，计算期末总资产金额。</p>
+              <form id="reverse-form" class="form">
+                <div class="field">
+                  <label for="pmt" data-i18n="reverse.fields.pmt">每月定投金额（元）</label>
+                  <input id="pmt" type="number" min="0" step="0.01" placeholder="例如 5000" required />
+                </div>
+                <div class="field">
+                  <label for="yearsReverse" data-i18n="reverse.fields.years">定投期限（年）</label>
+                  <input id="yearsReverse" type="number" min="1" step="1" placeholder="例如 20" required />
+                </div>
+                <div class="field">
+                  <label for="rateReverse" data-i18n="reverse.fields.rate">年利率（%）</label>
+                  <input id="rateReverse" type="number" min="0" step="0.0001" placeholder="例如 4.9" required />
+                </div>
+                <button type="submit" class="btn" data-i18n="btn.calculate">计算</button>
+              </form>
+              <div id="reverse-result" class="result" aria-live="polite"></div>
+              <p class="hint" data-i18n="reverse.hint">公式（每月末投入）：期末总额 = 每月金额 × [((1 + 月利率)<sup>期数</sup> − 1) ÷ 月利率]</p>
+            </article>
+          </div>
+
+          <details class="card">
+            <summary data-i18n="summary.title">总结</summary>
+            <div class="card-body">
+              <p data-i18n="summary.body">
+                支付相关问题中，支付失败可从支付信息、网络、平台等方面排查，退款申请需根据不同场景按对应流程操作。各类计算器使用的关键是明确所需参数并正确输入：复利计算器算本息和，房贷计算器算月供与总利息，反推计算器用于由定投参数计算期末总额。
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p data-i18n="footer.text">© 2025 Wealthcalc · 本页面结果仅供参考，实际以平台/银行为准。</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
